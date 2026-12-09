@@ -1,5 +1,7 @@
 # MeetMind — AI Meeting Transcriber, Summarizer & Action-Item Tracker
 
+**Live site: [meetmind-henna.vercel.app](https://meetmind-henna.vercel.app)** · API docs: [meetmind-api-pf32.onrender.com/docs](https://meetmind-api-pf32.onrender.com/docs)
+
 MeetMind records or ingests meetings, transcribes them with speaker labels, and turns them into an
 executive summary, key decisions, action items (owner + due date), open questions and per-speaker
 sentiment. Action items flow onto a Kanban board, and "Ask your meetings" answers questions across
