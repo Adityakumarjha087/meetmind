@@ -41,7 +41,7 @@ flowchart TD
     N[normalize<br/>FFmpeg] --> T[transcribe<br/>sidecar / faster-whisper / Whisper API]
     T --> Di[diarize<br/>spectral / pyannote]
     Di --> M[merge speakers]
-    M --> S[summarize<br/>offline / Claude / GPT / Gemini / Ollama]
+    M --> S[summarize<br/>offline engine or configured LLM]
     S --> I[index<br/>embeddings into transcript_chunks]
   end
   P -->|stage progress| SIO
@@ -81,7 +81,7 @@ Stale or crashed runs are re-queued by `recover_stale_meetings` (on worker start
 | `services/dispatch.py`, `worker.py` | Celery vs. inline dispatch. |
 | `stt/` | Transcription back ends (`sidecar`, `faster_whisper`, `openai_whisper`), VAD, features, spectral and pyannote diarizers, speaker merge. |
 | `intelligence/` | Summaries, decisions, action items with resolved due dates; offline heuristic engine and LLM engine with map-reduce for long meetings. |
-| `llm/` | Provider adapters (Anthropic, OpenAI, Gemini, Ollama). |
+| `llm/` | Adapters for the hosted and local LLM providers selectable with `LLM_PROVIDER`. |
 | `embeddings/` | `hashing` (offline) and `openai` embedders. |
 | `services/storage.py` | S3/MinIO or local-disk storage for audio and peaks. |
 | `services/export.py`, `slack.py`, `google.py` | Markdown/PDF export, Slack Block Kit posts, Google OAuth and Calendar. |
@@ -122,7 +122,7 @@ Tables are defined in `backend/app/models` and created by Alembic (`backend/alem
 | Redis | Celery broker, Socket.IO pub/sub, rate-limit counters | No (inline mode without it) |
 | S3 / MinIO | Audio storage | No (`STORAGE_BACKEND=local`) |
 | FFmpeg | Audio normalisation | No (WAV-only fallback) |
-| Anthropic / OpenAI / Gemini / Ollama | LLM notes and answers | No (offline engine by default) |
+| Hosted or local LLM provider (`LLM_PROVIDER`) | LLM notes and answers | No (offline engine by default) |
 | faster-whisper / OpenAI Whisper, pyannote | Real speech-to-text and diarization | No (sidecar transcripts and spectral diarizer by default) |
 | Google OAuth + Calendar | Sign-in and meeting import | No |
 | Slack incoming webhooks | Posting summaries | No |
@@ -187,7 +187,7 @@ Names only; see `.env.example` for descriptions and defaults.
 - Queue: `REDIS_URL`, `TASK_ALWAYS_EAGER`, `WORKER_CONCURRENCY`, `PIPELINE_STALE_AFTER_S`
 - Storage: `STORAGE_BACKEND`, `LOCAL_STORAGE_PATH`, `S3_*`, `MAX_UPLOAD_MB` (Compose also uses `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD`)
 - Speech: `STT_BACKEND`, `WHISPER_MODEL_SIZE`, `WHISPER_DEVICE`, `WHISPER_COMPUTE_TYPE`, `DIARIZER_BACKEND`, `HF_TOKEN`, `INSTALL_ML` (build arg)
-- LLM: `LLM_PROVIDER`, `LLM_MODEL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `LLM_TIMEOUT_S`, `LLM_FALLBACK_OFFLINE`, `LONG_MEETING_THRESHOLD_S`, `MAP_CHUNK_S`
+- LLM: `LLM_PROVIDER`, `LLM_MODEL`, the provider-specific `*_API_KEY` / `*_MODEL` / `OLLAMA_BASE_URL` variables listed in `.env.example`, `LLM_TIMEOUT_S`, `LLM_FALLBACK_OFFLINE`, `LONG_MEETING_THRESHOLD_S`, `MAP_CHUNK_S`
 - Retrieval: `EMBEDDING_BACKEND`, `EMBEDDING_DIM`, `RAG_TOP_K`
 - Integrations: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `SLACK_ALLOWED_HOSTS`
 - Limits and sharing: `RATE_LIMIT_ENABLED`, `RATE_LIMIT_DEFAULT_PER_MINUTE`, `RATE_LIMIT_AUTH_PER_MINUTE`, `RATE_LIMIT_UPLOAD_PER_MINUTE`, `SHARE_LINK_DEFAULT_DAYS`
