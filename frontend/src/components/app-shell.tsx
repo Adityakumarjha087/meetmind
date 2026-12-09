@@ -36,7 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-card focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <aside className="hidden border-r bg-card/60 md:flex md:flex-col">
+      <aside data-slot="sidebar" className="hidden border-r bg-card/60 md:flex md:flex-col">
         <div className="flex h-14 items-center gap-2 px-5 font-semibold">
           <span className="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground">
             <AudioLines className="size-4" aria-hidden />
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur">
+        <header data-slot="topbar" className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur">
           <span className="font-semibold md:hidden">MeetMind</span>
           <div className="ml-auto flex items-center gap-1">
             <ThemeToggle />

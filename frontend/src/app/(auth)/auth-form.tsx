@@ -51,7 +51,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <div className="relative grid min-h-dvh place-items-center bg-gradient-to-b from-accent/50 to-background px-4">
+    <div className="relative grid min-h-dvh place-items-center bg-gradient-to-b from-accent/50 to-transparent px-4">
       <div className="absolute right-4 top-4">
         <ThemeToggle />
       </div>
