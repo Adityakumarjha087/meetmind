@@ -92,7 +92,17 @@ flowchart LR
 
 ## Screenshots
 
-All captured from the running Docker stack with the seeded demo data (`node scripts/screenshots.mjs`).
+Captured from the live deployment ([meetmind-henna.vercel.app](https://meetmind-henna.vercel.app)) signed in as the demo account:
+
+| Light (desktop) | Dark (desktop) |
+|---|---|
+| ![Meetings list, light theme](docs/screenshots/live-desktop-light.png) | ![Meeting notes, dark theme](docs/screenshots/live-desktop-dark.png) |
+
+| Sign-in (light) | Mobile (390 px) |
+|---|---|
+| ![Sign-in page](docs/screenshots/live-login-light.png) | ![Meetings list on mobile](docs/screenshots/live-mobile.png) |
+
+Feature tour, captured from a local stack with the seeded demo data (`node scripts/screenshots.mjs`):
 
 ![Meeting notes](docs/screenshots/meeting-notes.png)
 *AI notes for a processed meeting: executive summary, decisions and open questions with timestamp links, action items with owners and resolved due dates, and per-speaker sentiment.*
