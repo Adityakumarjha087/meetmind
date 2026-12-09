@@ -62,6 +62,8 @@ test("upload a meeting, watch it process, review notes, board and ask", async ({
 
 test("seeded demo account can sign in and see processed meetings", async ({ page }) => {
   await page.goto("/login");
+  await page.getByLabel("Email").fill("demo@meetmind.dev");
+  await page.getByLabel("Password").fill("meetmind-demo");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("heading", { name: "Meetings" })).toBeVisible();
   await expect(page.getByTestId("meeting-list")).toContainText("Q3 Launch Planning");

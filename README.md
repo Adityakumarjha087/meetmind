@@ -16,10 +16,20 @@ Ollama are drop-in replacements selected by environment variables.
 | **App** | [meetmind-henna.vercel.app](https://meetmind-henna.vercel.app) |
 | **API docs** | [meetmind-api-pf32.onrender.com/docs](https://meetmind-api-pf32.onrender.com/docs) |
 | **Health** | [meetmind-api-pf32.onrender.com/health](https://meetmind-api-pf32.onrender.com/health) |
-| **Demo login** | `demo@meetmind.dev` / `meetmind-demo` |
 
 > Hosted on free tiers (Vercel + Render + Neon Postgres). The backend sleeps after 15 minutes idle, so the
 > first request can take about a minute — open the health link first. Demo limits: Whisper/pyannote don't fit the free instance — offline transcript backend and summariser; processing runs inline.
+
+## Demo account
+
+The login form starts empty; use the seeded demo account to explore a workspace with processed meetings:
+
+| | |
+|---|---|
+| **Email** | `demo@meetmind.dev` |
+| **Password** | `meetmind-demo` |
+
+Locally seeded stacks also have `alex@meetmind.dev` (member) and `viewer@meetmind.dev` (viewer) with the same password.
 
 ## Features
 

@@ -16,6 +16,8 @@ const viewport = { width: 1440, height: 900 };
 async function login(context) {
   const page = await context.newPage();
   await page.goto(`${WEB}/login`);
+  await page.getByLabel("Email").fill(process.env.DEMO_EMAIL ?? "demo@meetmind.dev");
+  await page.getByLabel("Password").fill(process.env.DEMO_PASSWORD ?? "meetmind-demo");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.getByTestId("meeting-list").waitFor();
   return page;

@@ -17,8 +17,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const { login, register, user, loading } = useAuth();
   const router = useRouter();
   const [name, setName] = useState("");
-  const [email, setEmail] = useState(mode === "login" ? "demo@meetmind.dev" : "");
-  const [password, setPassword] = useState(mode === "login" ? "meetmind-demo" : "");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
