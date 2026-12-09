@@ -48,6 +48,8 @@ Locally seeded stacks also have `alex@meetmind.dev` (member) and `viewer@meetmin
 
 ## Architecture
 
+A walkthrough of components, request flow, data model and deployment is in [WORKFLOW.md](WORKFLOW.md).
+
 ```mermaid
 flowchart LR
   subgraph Browser
@@ -222,7 +224,7 @@ Interactive OpenAPI docs are served at **http://localhost:20701/docs**. Highligh
 
 ## What I learned / key engineering decisions
 
-Details in [`docs/DECISIONS.md`](docs/DECISIONS.md). In short:
+Details in [`docs/DECISIONS.md`](docs/DECISIONS.md); for how the system fits together see [`WORKFLOW.md`](WORKFLOW.md). In short:
 
 - **Offline-first, pluggable AI.** Every model sits behind a tiny protocol, so the whole product — including CI and the e2e suite — runs without keys or downloads, and real models are a config change. The offline engines double as regression baselines for the LLM path.
 - **A diarizer you can measure.** A NumPy spectral diarizer (VAD → log-mel + F0 → average-linkage clustering) reaches 1.65 % DER on the demo meeting at 0.003× real time. Keeping pitch on an absolute scale fixed a bug where z-scoring merged speakers in 4-person meetings — found by an edge-case test, fixed at the root.
