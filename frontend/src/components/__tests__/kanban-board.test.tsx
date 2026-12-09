@@ -6,7 +6,7 @@ import { KanbanBoard } from "@/components/kanban-board";
 import { item } from "@/test/fixtures";
 
 const items = [
-  item({ id: "a", title: "Fix the payment bugs" }),
+  item({ id: "a", title: "Fix the payment bugs", due_date: "2999-01-01" }),
   item({ id: "b", title: "Send press release", status: "in_progress", owner_name: "Raj", due_date: "2020-01-01" }),
   item({ id: "c", title: "Book webinar", status: "done", position: 3 }),
 ];
@@ -27,7 +27,8 @@ describe("KanbanBoard", () => {
     expect(within(screen.getByTestId("column-todo")).getByText("Fix the payment bugs")).toBeInTheDocument();
     expect(within(screen.getByTestId("column-in_progress")).getByText("Send press release")).toBeInTheDocument();
     expect(within(screen.getByTestId("column-done")).getByText("Book webinar")).toBeInTheDocument();
-    expect(screen.getByText(/Overdue/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Overdue/)).toHaveLength(1);
+    expect(within(screen.getByTestId("column-in_progress")).getByText(/Overdue/)).toBeInTheDocument();
   });
 
   it("moves an item via the keyboard-accessible status select", async () => {
